@@ -7,6 +7,7 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './site.mjs';
 import { PRICES, SERVICES, BUDGETS } from './request-data.mjs';
+import { render as withSeo } from './build-seo.mjs';
 
 const FORMSPREE = 'https://formspree.io/f/myeegvqk';
 const SITE = 'https://stem-azing.com/';
@@ -211,10 +212,11 @@ export function renderPage(s, lang) {
 `;
 }
 
-export const PAGES = ['en', 'de'].flatMap(lang => SERVICES.map(s => ({
-  file: `${lang === 'de' ? 'de/' : ''}request/${s.slug}.html`,
-  html: renderPage(s, lang),
-})));
+// Link previews come from build-seo.mjs, like every other page in the sitemap.
+export const PAGES = ['en', 'de'].flatMap(lang => SERVICES.map(s => {
+  const file = `${lang === 'de' ? 'de/' : ''}request/${s.slug}.html`;
+  return { file, html: withSeo(file, renderPage(s, lang)) };
+}));
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const p of PAGES) {
