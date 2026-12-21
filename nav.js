@@ -11,20 +11,18 @@ var NAV = {
   en: [
     { href: "/", label: "Home" },
     { href: "/services.html", label: "Services" },
-    { href: "/proteomics-data-analysis.html", label: "Biotech" },
     { href: "/biography.html", label: "Biography" },
     { href: "/about.html", label: "About" },
     { href: "/neuropenetrance.html", label: "NeuroPenetrance" },
-    { href: "/writing.html", label: "Writing" }
+    { href: "/writing.html", label: "Blog" }
   ],
   de: [
     { href: "/de/", label: "Start" },
     { href: "/de/services.html", label: "Leistungen" },
-    { href: "/proteomics-data-analysis.html", label: "Biotech" },
     { href: "/de/biography.html", label: "Biografie" },
     { href: "/de/about.html", label: "Über mich" },
     { href: "/de/neuropenetrance.html", label: "NeuroPenetrance" },
-    { href: "/de/writing.html", label: "Texte" }
+    { href: "/de/writing.html", label: "Blog" }
   ]
 };
 
