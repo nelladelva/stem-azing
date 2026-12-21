@@ -49,3 +49,13 @@ test('home service names link to their pages', () => {
       assert.ok(h.includes(`href="${href}"`), `${f}: ${href}`);
   }
 });
+
+test('writing samples have a Biotech filter with the biotech posts', () => {
+  for (const f of ['writing.html', 'de/writing.html']) {
+    const h = read(f);
+    assert.ok(h.includes('data-filter="biotech"'), `${f}: chip`);
+    const biotech = [...h.matchAll(/<article class="card sample" data-tags="([^"]*)">[\s\S]*?href="\/posts\/([^"]+)"/g)].filter(m => m[1].split(' ').includes('biotech')).map(m => m[2]);
+    for (const s of ['proteomics-data-quality-checks.html', 'why-biomarker-candidates-fail.html', 'public-data-due-diligence.html', 'organoids-vs-animal-models.html'])
+      assert.ok(biotech.includes(s), `${f}: ${s}`);
+  }
+});
