@@ -30,13 +30,13 @@ var STRINGS = {
   en: {
     cta: "Book a free call", booking: "/booking.html", menu: "Menu",
     blurb: "Science made clear, for every classroom, page and lab.",
-    explore: "Explore", connect: "Connect", call: "Book a free 20-min call",
+    explore: "Explore", services: "Services", connect: "Connect", call: "Book a free 20-min call",
     impressum: "Impressum", privacy: "Privacy"
   },
   de: {
     cta: "Kostenloses Gespräch buchen", booking: "/de/booking.html", menu: "Menü",
     blurb: "Wissenschaft verständlich gemacht – für Unterricht, Text und Labor.",
-    explore: "Seiten", connect: "Kontakt", call: "Kostenloses 20-Minuten-Gespräch",
+    explore: "Seiten", services: "Leistungen", connect: "Kontakt", call: "Kostenloses 20-Minuten-Gespräch",
     impressum: "Impressum", privacy: "Datenschutz"
   }
 };
@@ -74,6 +74,23 @@ function alternateUrl(pathname, toLang) {
   }
   var en = p.replace(/^\/de\/?/, "");
   return en === "" || en === "index.html" ? "/" : "/" + en;
+}
+
+// Service pages listed in the footer of every page (EN pages carry no German twin,
+// so the German footer marks them as English).
+function serviceLinks(lang) {
+  if (lang === "de") return [
+    { href: "/proteomics-data-analysis.html", label: "Proteomics-Datenanalyse", en: true },
+    { href: "/de/manuscript-editing.html", label: "Englisches Lektorat" },
+    { href: "/fulbright-phd-application-mentoring.html", label: "Fulbright- &amp; Promotionsmentoring", en: true },
+    { href: "/de/services.html", label: "Alle Leistungen &amp; Preise" }
+  ];
+  return [
+    { href: "/proteomics-data-analysis.html", label: "Proteomics data analysis" },
+    { href: "/manuscript-editing.html", label: "Manuscript editing" },
+    { href: "/fulbright-phd-application-mentoring.html", label: "Fulbright &amp; PhD mentoring" },
+    { href: "/services.html", label: "All services &amp; prices" }
+  ];
 }
 
 function footerLinks(lang) {
@@ -127,6 +144,9 @@ function renderFooter(pathname) {
   var lang = menuLang(pathname);
   var s = STRINGS[lang];
   var explore = navLinks(lang).map(function (l) { return '<a href="' + l.href + '">' + l.label + "</a>"; }).join("");
+  var services = serviceLinks(lang).map(function (l) {
+    return '<a href="' + l.href + '"' + (l.en ? ' hreflang="en" lang="en"' : "") + ">" + l.label + "</a>";
+  }).join("");
   var fl = footerLinks(lang);
   var social = fl.filter(function (l) { return l.external; }).map(function (l) {
     return '<a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + "</a>";
@@ -138,6 +158,7 @@ function renderFooter(pathname) {
     '<div class="wrap footer-grid">' +
       '<div><p class="footer-brand">STEM-azing</p><p>' + s.blurb + '</p><div class="footer-row">' + social + "</div></div>" +
       '<div><p class="footer-h">' + s.explore + '</p><div class="footer-col">' + explore + "</div></div>" +
+      '<div><p class="footer-h">' + s.services + '</p><div class="footer-col">' + services + "</div></div>" +
       '<div><p class="footer-h">' + s.connect + '</p><div class="footer-col"><a href="' + s.booking + '">' + s.call + "</a>" +
         '<a href="mailto:' + EMAIL + '">' + EMAIL + "</a></div></div>" +
     "</div>" +
@@ -159,6 +180,6 @@ if (typeof module !== "undefined") {
   module.exports = {
     get DE_LIVE() { return DE_LIVE; },
     langOf: langOf, menuLang: menuLang, navLinks: navLinks, ctaLabel: ctaLabel,
-    alternateUrl: alternateUrl, footerLinks: footerLinks, _setDeLive: _setDeLive
+    alternateUrl: alternateUrl, footerLinks: footerLinks, serviceLinks: serviceLinks, _setDeLive: _setDeLive
   };
 }

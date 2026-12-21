@@ -31,3 +31,21 @@ for (const [f, p] of Object.entries(PAGES)) {
 test('landing pages: no NeuroPenetrance', () => {
   for (const f of Object.keys(PAGES)) assert.ok(!/neuropenetrance/i.test(read(f)), f);
 });
+
+test('footer lists the service pages on every page', async () => {
+  const { createRequire } = await import('node:module');
+  const nav = createRequire(import.meta.url)('../nav.js');
+  for (const lang of ['en', 'de']) {
+    const hrefs = nav.serviceLinks(lang).map(l => l.href);
+    for (const f of ['/proteomics-data-analysis.html', '/fulbright-phd-application-mentoring.html']) assert.ok(hrefs.includes(f), `${lang}: ${f}`);
+    assert.ok(hrefs.includes(lang === 'de' ? '/de/manuscript-editing.html' : '/manuscript-editing.html'));
+  }
+});
+
+test('home service names link to their pages', () => {
+  for (const [f, pre] of [['index.html', ''], ['de/index.html', '/de']]) {
+    const h = read(f);
+    for (const href of ['/proteomics-data-analysis.html', `${pre}/manuscript-editing.html`, '/fulbright-phd-application-mentoring.html'])
+      assert.ok(h.includes(`href="${href}"`), `${f}: ${href}`);
+  }
+});

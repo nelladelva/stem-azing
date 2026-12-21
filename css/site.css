@@ -139,6 +139,9 @@ p { margin: 0; }
 }
 .card-list li span:last-child { color: var(--terracotta); font-weight: 600; white-space: nowrap; }
 .card-list small { display: block; color: var(--muted-2); font-size: 12px; }
+.card-list a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.card-list a:hover { color: var(--terracotta); text-decoration-color: currentColor; }
+.card-list small a { color: var(--muted-2); }
 .card .more { margin-top: auto; padding-top: 14px; }
 
 /* ---------- services ---------- */
@@ -342,7 +345,7 @@ p { margin: 0; }
 #site-footer { border-top: 4px solid var(--terracotta); background: var(--blue); color: rgba(255, 255, 255, .88); font-size: 14px; }
 #site-footer a { color: rgba(255, 255, 255, .88); text-decoration: none; }
 #site-footer a:hover { color: var(--peach); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 28px; padding: 44px 20px 28px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1.4fr; gap: 28px; padding: 44px 20px 28px; }
 .footer-brand { font: 600 20px var(--serif); color: var(--white); margin-bottom: 8px; }
 .footer-h { font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--peach); margin-bottom: 10px; }
 .footer-col { display: flex; flex-direction: column; gap: 8px; }
