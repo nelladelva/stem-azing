@@ -98,6 +98,7 @@ export const SERVICES = [
       { id: 'literature-review', en: 'Literature review', de: 'Literaturübersicht', per: 'quote' },
       { id: 'abstract-poster', en: 'Abstract / poster', de: 'Abstract / Poster', per: 'quote' },
       { id: 'translation-edit', en: 'Translation-and-edit (DE→EN)', de: 'Übersetzung mit Lektorat (DE→EN)', per: 'quote' },
+      { id: 'publisher-editorial', en: 'Editorial services for STM / STEM publishers', de: 'Lektorat für STM- / MINT-Verlage', per: 'quote' },
     ],
     questions: [
       { name: 'document_type', type: 'select', en: 'Document type', de: 'Art des Dokuments', options: [

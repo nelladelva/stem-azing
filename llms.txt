@@ -1,6 +1,6 @@
 # STEM-azing
 
-> STEM-azing is the science services business of Dr. Nella C. Delva, PhD, a neuroscientist, science writer and omics data analyst based in Berlin, Germany. She works online worldwide, in English, with educators, authors, research teams and biotech companies.
+> STEM-azing (also written STEMazing) is the science services business of Dr. Nella C. Delva, PhD, a neuroscientist, science writer and omics data analyst based in Berlin, Germany. She works online worldwide, in English, with educators, authors, research teams and biotech companies.
 
 Dr. Nella C. Delva holds a PhD in biomedical sciences (neuroscience) from Florida State University, was a Fulbright Fellow at the Max Delbrück Center in Berlin and a McKnight Fellow, and has 10+ years of research in oncology (Moffitt Cancer Center), neuroscience and molecular biology. Prices are listed on the services page; every project starts with a free 20-minute call.
 
@@ -14,7 +14,7 @@ Dr. Nella C. Delva holds a PhD in biomedical sciences (neuroscience) from Florid
 
 ## Services for researchers and writers
 
-- [Scientific writing and editing](https://stem-azing.com/request/writing.html): manuscript language and scientific editing, thesis editing, grant writing and ghostwriting.
+- [Scientific writing and editing](https://stem-azing.com/request/writing.html): manuscript language and scientific editing, thesis editing, grant writing and ghostwriting; editorial services for STM and STEM publishers.
 - [Research and data analysis](https://stem-azing.com/request/data-analysis.html): study design, statistics (R, GraphPad) and machine learning (Python, scikit-learn) on biological data.
 - [Scientific consulting](https://stem-azing.com/request/consulting.html): data interpretation, study review, R&D strategy and scientific due diligence.
 - [Science communication](https://stem-azing.com/request/communication.html): blog articles, press releases, explainers and scripts.

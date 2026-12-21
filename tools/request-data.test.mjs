@@ -30,7 +30,7 @@ test('six services, every sub-service bilingual and priced consistently', () => 
   const subs = slug => SERVICES.find(s => s.slug === slug).subs.map(x => x.en);
   assert.equal(subs('lectures').length, 8);
   assert.equal(subs('tutoring').length, 9);
-  assert.equal(subs('writing').length, 11);
+  assert.equal(subs('writing').length, 12);
   assert.equal(subs('communication').length, 9);
   assert.equal(subs('consulting').length, 7);
   assert.equal(subs('data-analysis').length, 9);

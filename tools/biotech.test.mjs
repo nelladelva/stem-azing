@@ -49,3 +49,9 @@ test('llms.txt: summary for AI tools, live links, no prices', async () => {
   }
   assert.ok(!/[€$]\s?\d|\d\s?€/.test(t), 'no prices');
 });
+
+test('blog posts point readers to the matching service', () => {
+  const want = { 'organoids-vs-animal-models': '#biotech', 'bdnf-therapeutic-target-depression': '#research', 'true-cost-of-a-phd': '#educators', 'research-without-borders': '#writing' };
+  for (const [slug, hash] of Object.entries(want))
+    assert.ok(read(`posts/${slug}.html`).includes(`<a class="btn btn--primary" href="/services.html${hash}">`), slug);
+});

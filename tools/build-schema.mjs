@@ -31,7 +31,7 @@ function person(withImage) {
 function business(lang, withOffers) {
   const pre = lang === 'de' ? 'de/' : '';
   const biz = {
-    '@type': 'ProfessionalService', '@id': SITE + '#stem-azing', name: 'STEM-azing', url: SITE + pre,
+    '@type': 'ProfessionalService', '@id': SITE + '#stem-azing', name: 'STEM-azing', alternateName: ['STEMazing', 'Stemazing', 'STEM azing'], url: SITE + pre,
     description: DESCRIPTION[lang], email: 'stemazing.advancement@gmail.com',
     founder: { '@id': SITE + '#nella' },
     address: { '@type': 'PostalAddress', streetAddress: 'Holzmarktstraße 73', postalCode: '10179', addressLocality: 'Berlin', addressCountry: 'DE' },
