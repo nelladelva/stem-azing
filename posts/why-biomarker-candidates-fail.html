@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Biomarker Candidates Fail to Replicate &mdash; STEM-azing</title>
+<meta name="description" content="Small cohorts, data leakage, confounders and easy comparisons: the predictable reasons biomarker candidates fail, and the checks that catch them early.">
+<meta property="og:title" content="Why Biomarker Candidates Fail to Replicate &mdash; STEM-azing">
+<meta property="og:description" content="Small cohorts, data leakage, confounders and easy comparisons: the predictable reasons biomarker candidates fail, and the checks that catch them early.">
+<meta property="og:type" content="website">
+
+<link rel="canonical" href="https://stem-azing.com/posts/why-biomarker-candidates-fail.html">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/nav.js" defer></script>
+<script src="/js/site.js" defer></script>
+
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+<div class="article-hero">
+  <div class="wrap">
+    <div><a class="link-arrow" href="/writing.html#blog">&larr; All posts</a></div>
+    <p class="kicker" style="margin-top:22px">Biotech</p>
+    <h1>Why Most Biomarker Candidates Fail to Replicate, and How to Test Yours Before You Spend Money</h1>
+    <p class="lede" style="margin:14px auto 0">Small cohorts, data leakage, confounders and easy comparisons: the predictable reasons biomarker candidates fail, and the checks that catch them early.</p>
+    <p class="meta">By Nella C. Delva, Ph.D. &middot; December 21, 2026 &middot; 4 min read</p>
+  </div>
+</div>
+<article class="post-body prose wrap">
+<p>The pattern is familiar to anyone in biomarker discovery. A discovery cohort, a few dozen samples, thousands of measured proteins. Twenty candidates come out significant, a classifier reaches an impressive AUC, and a slide goes into the next investor deck. Then a validation cohort arrives, and the signal shrinks or disappears.</p>
+<p>This is rarely bad luck. Most failures have a small number of predictable causes, and most of them can be detected before anyone pays for a validation study or a custom assay. Here are the ones I see most often, and how to test for each.</p>
+
+<h2>1) Thousands of features, a few dozen samples</h2>
+<p>With thousands of proteins and thirty samples, some proteins will separate two groups by chance alone. Correcting for multiple testing, for example with the Benjamini–Hochberg false discovery rate, controls how many of your hits are expected to be false. It does not make the effect sizes of the true hits reliable. The strongest results in a small study tend to be overestimated, because they were selected for looking strong. Expect them to shrink in a new cohort, and plan sample sizes with that in mind.</p>
+
+<h2>2) Information leaking into cross-validation</h2>
+<p>Cross-validation is meant to estimate how a model performs on new samples. It only does that if the held-out samples are truly unseen. A common mistake is to select the "best" proteins using the whole dataset, then cross-validate a model built on them. The test folds have already influenced the selection, and the AUC is optimistic, sometimes dramatically so.</p>
+<p>The fix is simple to state: every step that learns from the data, including filtering, imputation, normalisation that uses group information, feature selection and tuning, has to happen inside each training fold. When hyperparameters are tuned as well, nested cross-validation keeps that honest too.</p>
+
+<h2>3) Confounders that travel with the groups</h2>
+<p>A biomarker that separates cases from controls may really be separating two collection sites, two storage times, two age groups or two medication patterns. In blood-based proteomics, sample handling matters a great deal: haemolysis, platelet activation and clotting all leave protein signatures, and if they differ between groups, they can masquerade as disease markers.</p>
+<p>The checks are straightforward. Compare the groups on every variable in the sample sheet. Look at whether known contamination markers differ between groups. Test whether the candidates still hold when the main confounders are included in the model.</p>
+
+<h2>4) A comparison that is easier than real life</h2>
+<p>Separating healthy volunteers from patients with advanced disease is the easiest version of the problem. In practice, a biomarker usually has to work in a harder setting: early disease, patients with similar symptoms but a different diagnosis, or people with common conditions that share the same inflammatory background. A candidate that only works in the easiest comparison should be described that way.</p>
+
+<h2>5) No independent cohort</h2>
+<p>Internal cross-validation, done correctly, tells you how a model might perform on new samples from the same study. It cannot tell you how it performs at a different site, on a different instrument or in a different population. Only an independent cohort can.</p>
+<p>In my own work on blood-based classifiers, the most informative step was always the same: freeze the model, change nothing, and test it on independent public cohorts. Performance usually drops. The size of that drop is the most honest number you will get, and it is far cheaper to learn it from public data than from a failed validation study.</p>
+
+<h2>6) Found by mass spectrometry, measured by something else</h2>
+<p>Discovery happens on a mass spectrometer; clinical tests usually run on immunoassays or targeted methods. Before investing in a candidate, check that it can be measured where it needs to be measured: in an accessible sample type, at the concentrations you observed, with an assay that exists or could be developed. Tissue and blood expression resources help answer this quickly.</p>
+
+<h2>A checklist before you spend money</h2>
+<ul>
+<li><strong>Lock the pipeline</strong> before looking at the final performance numbers, and keep every learning step inside the cross-validation folds.</li>
+<li><strong>Report uncertainty,</strong> for example a confidence interval for the AUC, not just a single value.</li>
+<li><strong>Run a permutation test:</strong> shuffle the labels and repeat the whole pipeline. If shuffled data still gives a good AUC, something is leaking.</li>
+<li><strong>Check the confounders</strong> in the sample sheet and the known sample-handling markers.</li>
+<li><strong>Test the frozen model, or at least the direction of each candidate,</strong> in independent public datasets (for example in PRIDE or GEO).</li>
+<li><strong>Prefer a small, explainable panel</strong> over a complex model that is hard to transfer to an assay.</li>
+</ul>
+<p>None of this guarantees a biomarker will succeed. It does mean that when you present a candidate, to your team, a reviewer or an investor, you know which parts are solid and which still need work. A clear "this holds up, this does not" is worth more than a high AUC that will not survive the next cohort.</p>
+</article>
+<nav class="post-footer-nav wrap" aria-label="More posts">
+  <a href="/posts/proteomics-data-quality-checks.html">&larr; Before You Analyse Your Proteomics Data: 8 Quality Checks That Save Months</a>
+  <a href="/posts/public-data-due-diligence.html" style="margin-left:auto;">Public Data as Due Diligence: Checking a Target or Biomarker Before You Invest &rarr;</a>
+</nav>
+<section class="band--peach">
+  <div class="wrap cta-band">
+    <div><p class="big">Have proteomics or omics data to analyse?</p><p class="small">I analyse proteomics and omics data and test biomarker candidates for biotech teams, from your protein table to a report you can use.</p></div>
+    <a class="btn btn--primary" href="/services.html#biotech">See biotech services</a>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

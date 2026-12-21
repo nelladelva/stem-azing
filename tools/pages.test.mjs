@@ -21,7 +21,7 @@ test('home shows the 3 newest posts', () => {
   const h = read('index.html');
   const sec = h.slice(h.indexOf('id="blog"'));
   const posts = [...sec.matchAll(/href="\/posts\/([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual([...new Set(posts)].slice(0, 3), ['organoids-vs-animal-models.html', 'research-without-borders.html', 'full-circle-fulbright.html']);
+  assert.deepEqual([...new Set(posts)].slice(0, 3), ['public-data-due-diligence.html', 'why-biomarker-candidates-fail.html', 'proteomics-data-quality-checks.html']);
 });
 
 test('about', () => {
@@ -113,7 +113,7 @@ test('booking', () => {
 
 test('posts use the shared layout, text unchanged', () => {
   const files = readdirSync(join(ROOT, 'posts')).filter(f => f.endsWith('.html'));
-  assert.equal(files.length, 16);
+  assert.equal(files.length, 19);
   const article = h => text((h.match(/<article\b[^>]*>([\s\S]*?)<\/article>/) || [])[1] || '');
   for (const f of files) {
     const h = read(`posts/${f}`);
@@ -121,7 +121,8 @@ test('posts use the shared layout, text unchanged', () => {
     assert.ok(!h.includes('class="site-nav"'), `${f}: old nav removed`);
     assert.ok(h.includes('href="/css/site.css"') && h.includes('src="/nav.js"'), `${f}: shared css/nav`);
     assert.ok(/<article\b[^>]*class="[^"]*\bprose\b/.test(h), `${f}: prose`);
-    const before = execSync(`git show main:posts/${f}`, { cwd: ROOT, encoding: 'utf8' });
+    let before;
+    try { before = execSync(`git show main:posts/${f}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { continue; }   // new post, not on main yet
     assert.equal(article(h), article(before), `${f}: article text changed`);
   }
 });

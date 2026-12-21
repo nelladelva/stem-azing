@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proteomics Data Quality Checks Before Analysis &mdash; STEM-azing</title>
+<meta name="description" content="What to check in a MaxQuant, DIA-NN or Spectronaut protein table before differential expression, so your results hold up when it matters.">
+<meta property="og:title" content="Proteomics Data Quality Checks Before Analysis &mdash; STEM-azing">
+<meta property="og:description" content="What to check in a MaxQuant, DIA-NN or Spectronaut protein table before differential expression, so your results hold up when it matters.">
+<meta property="og:type" content="website">
+
+<link rel="canonical" href="https://stem-azing.com/posts/proteomics-data-quality-checks.html">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/nav.js" defer></script>
+<script src="/js/site.js" defer></script>
+
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+<div class="article-hero">
+  <div class="wrap">
+    <div><a class="link-arrow" href="/writing.html#blog">&larr; All posts</a></div>
+    <p class="kicker" style="margin-top:22px">Biotech</p>
+    <h1>Before You Analyse Your Proteomics Data: 8 Quality Checks That Save Months</h1>
+    <p class="lede" style="margin:14px auto 0">What to check in a MaxQuant, DIA-NN or Spectronaut protein table before differential expression, so your results hold up when it matters.</p>
+    <p class="meta">By Nella C. Delva, Ph.D. &middot; December 21, 2026 &middot; 4 min read</p>
+  </div>
+</div>
+<article class="post-body prose wrap">
+<p>A protein table straight out of MaxQuant, DIA-NN or Spectronaut looks finished. Thousands of proteins, every sample in its own column, intensities ready to compare. It is tempting to go straight to the volcano plot.</p>
+<p>In my experience, most of the problems that later sink a proteomics study are already visible in that table, in the first hour of looking. A failed injection, a batch that lines up with the disease groups, missing values that are not missing at random: none of these are fixed by better statistics later. They are found by checking first.</p>
+<p>Here are the eight checks I run on every dataset before any differential expression analysis.</p>
+
+<h2>1) Know exactly what is in the table</h2>
+<p>"Intensity" can mean several things. MaxQuant reports raw intensities, LFQ intensities and iBAQ values; DIA-NN and Spectronaut have their own protein-level quantities, often already normalised. Before anything else, find out:</p>
+<ul>
+<li><strong>Which quantity</strong> you are using, and whether it is already normalised. Normalising twice is a common, silent error.</li>
+<li><strong>Whether values are log-transformed</strong>, and whether zeros mean "not detected".</li>
+<li><strong>How protein groups were built</strong>, so you know what one row actually represents.</li>
+</ul>
+
+<h2>2) Remove contaminants and decoys</h2>
+<p>Search results include entries that are not part of your biology: common contaminants such as keratins and trypsin, reverse-database decoy hits, and in MaxQuant, proteins "only identified by site". They are flagged in the output for a reason. Remove them before you count, normalise or test anything.</p>
+
+<h2>3) Count identifications per sample</h2>
+<p>Plot the number of quantified proteins in each sample. Replicates of the same material should look similar. A sample with far fewer identifications than its neighbours often points to a failed injection, a loading problem or a degraded sample. It is better to find that now than to discover later that one sample drives your top hit.</p>
+
+<h2>4) Look at the intensity distributions</h2>
+<p>Box plots or density curves of log intensities, one per sample, show loading differences at a glance. Most normalisation methods, such as median centring, assume that most proteins do not change between conditions. That is reasonable for many experiments and wrong for some, for example enrichment experiments or comparisons between very different tissues. Choose the normalisation to fit the design, and write down why.</p>
+
+<h2>5) Treat missing values as information</h2>
+<p>In label-free proteomics, missing values are rarely random. A protein is more often missing when its abundance is low, so "missing" partly means "low". Two practical consequences:</p>
+<ul>
+<li><strong>Filter with the design in mind.</strong> A common rule keeps proteins quantified in most samples of at least one group, so that a protein present in one condition and absent in the other is not thrown away.</li>
+<li><strong>Choose imputation deliberately.</strong> Methods that draw low values suit abundance-driven missingness; neighbour-based methods suit values missing at random. Different choices can change your hit list, so report which one you used, and check that your main findings survive a reasonable alternative.</li>
+</ul>
+
+<h2>6) Check sample correlation and PCA</h2>
+<p>A correlation heat map and a principal component analysis (PCA) answer one question: do samples group the way the biology says they should? Replicates should sit together. If the first principal component follows run order, preparation day or sample site instead of your conditions, the largest signal in the data is technical, and it will show up in your statistics too.</p>
+
+<h2>7) Check batch and run order against the design</h2>
+<p>This is the check that matters most, and it starts with the sample sheet, not the data. If all cases were prepared in one batch and all controls in another, batch and biology are confounded, and no statistical method can separate them afterwards. Batch correction tools work when every batch contains samples from every group. When they do not, the honest answer is to say so, and to plan the next run with balanced, randomised batches.</p>
+
+<h2>8) Measure technical reproducibility</h2>
+<p>If the study includes pooled quality-control samples or technical replicates, look at the coefficient of variation (CV) of each protein across them. It tells you which proteins are measured reliably and how large a change needs to be before you can trust it. Without QC samples, replicate correlation within groups is the next best guide.</p>
+
+<h2>What you get from an hour of checking</h2>
+<p>None of these checks is complicated. Together they tell you whether the dataset can answer your question, which samples or proteins to treat with care, and which choices to document in your methods. They also make the rest of the analysis faster: when differential expression, pathway enrichment and figures are built on a clean, understood table, you stop going back to redo them.</p>
+<p>If you are about to analyse a proteomics or other omics dataset and nobody on the team has time to do this properly, this is exactly where I start every project: with the table, the sample sheet and these eight questions.</p>
+</article>
+<nav class="post-footer-nav wrap" aria-label="More posts">
+  <a href="/posts/organoids-vs-animal-models.html">&larr; Organoids vs. Animal Models: The Ethical and Scientific Debate</a>
+  <a href="/posts/why-biomarker-candidates-fail.html" style="margin-left:auto;">Why Most Biomarker Candidates Fail to Replicate, and How to Test Yours Before You Spend Money &rarr;</a>
+</nav>
+<section class="band--peach">
+  <div class="wrap cta-band">
+    <div><p class="big">Have proteomics or omics data to analyse?</p><p class="small">I analyse proteomics and omics data and test biomarker candidates for biotech teams, from your protein table to a report you can use.</p></div>
+    <a class="btn btn--primary" href="/services.html#biotech">See biotech services</a>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>
