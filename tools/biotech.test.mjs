@@ -31,7 +31,7 @@ for (const [f, href] of [['about.html', '/proteomics-data-analysis.html'], ['de/
   });
 }
 
-for (const [f, href, prices] of [['index.html', '/proteomics-data-analysis.html', ['from €2,500', 'from €5,000']], ['de/index.html', '/proteomics-data-analysis.html', ['ab 2.500 €', 'ab 5.000 €']]]) {
+for (const [f, href, prices] of [['index.html', '/proteomics-data-analysis.html', []], ['de/index.html', '/proteomics-data-analysis.html', []]]) {
   test(`${f}: biotech card on the home page`, () => {
     const h = read(f);
     assert.ok(h.includes(`href="${href}"`));

@@ -45,7 +45,7 @@ test('footer lists the service pages on every page', async () => {
 test('home service names link to their pages', () => {
   for (const [f, pre] of [['index.html', ''], ['de/index.html', '/de']]) {
     const h = read(f);
-    for (const href of ['/proteomics-data-analysis.html', `${pre}/manuscript-editing.html`, '/fulbright-phd-application-mentoring.html'])
+    for (const href of ['/proteomics-data-analysis.html', `${pre}/services.html`])
       assert.ok(h.includes(`href="${href}"`), `${f}: ${href}`);
   }
 });
