@@ -30,3 +30,11 @@ for (const [f, href] of [['about.html', '/services.html#biotech'], ['de/about.ht
     assert.ok(!/neuropenetrance/i.test(s));
   });
 }
+
+for (const [f, href, prices] of [['index.html', '/services.html#biotech', ['from €2,500', 'from €5,000']], ['de/index.html', '/de/services.html#biotech', ['ab 2.500 €', 'ab 5.000 €']]]) {
+  test(`${f}: biotech card on the home page`, () => {
+    const h = read(f);
+    assert.ok(h.includes(`href="${href}"`));
+    for (const p of prices) assert.ok(text(h).includes(p), p);
+  });
+}
