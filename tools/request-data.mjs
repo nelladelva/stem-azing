@@ -19,6 +19,12 @@ export const PRICES = {
   consultFrom: { eur: 750, usd: 820 },
   dataHour: { eur: 90, usd: 99 },
   dataFrom: { eur: 900, usd: 985 },
+  omicsFrom: { eur: 2500, usd: 2750 },
+  biomarkerFrom: { eur: 5000, usd: 5500 },
+  evidenceFrom: { eur: 1500, usd: 1650 },
+  retainerFrom: { eur: 2000, usd: 2200 },
+  rawMsFrom: { eur: 800, usd: 880 },
+  dayRate: { eur: 700, usd: 770 },
 };
 
 const opt = (value, en, de) => ({ value, en, de });
@@ -166,6 +172,31 @@ export const SERVICES = [
       { name: 'tools_used', type: 'text', en: 'Tools you use', de: 'Verwendete Werkzeuge' },
       { name: 'sensitive_data', type: 'radio', en: 'Does it include patient or other sensitive data?', de: 'Enthalten die Daten Patienten- oder andere sensible Daten?', options: [
         opt('yes', 'Yes', 'Ja'), opt('no', 'No', 'Nein'), opt('not sure', 'Not sure', 'Unsicher')] },
+    ],
+  },
+  {
+    slug: 'biotech',
+    seo: { en: 'Proteomics Analysis & Biomarkers', de: 'Proteomics-Datenanalyse & Biomarker' },   // search phrase for the page title
+    name: { en: 'Biotech omics analysis', de: 'Omics-Analyse für Biotech' },
+    billing: null,
+    subs: [
+      { id: 'omics-analysis', en: 'Proteomics & omics analysis', de: 'Proteomics- & Omics-Analyse', per: 'from', price: 'omicsFrom' },
+      { id: 'biomarker-discovery', en: 'Biomarker discovery', de: 'Biomarker-Entdeckung', per: 'from', price: 'biomarkerFrom' },
+      { id: 'evidence-check', en: 'Public-data evidence check', de: 'Evidenz-Check mit öffentlichen Daten', per: 'from', price: 'evidenceFrom' },
+      { id: 'retainer', en: 'Part-time data scientist (per month, 3-month minimum)', de: 'Datenwissenschaftlerin in Teilzeit (pro Monat, mindestens 3 Monate)', per: 'from', price: 'retainerFrom' },
+      { id: 'raw-ms', en: 'Add-on: raw mass-spec processing', de: 'Zusatz: Prozessierung von Massenspektrometrie-Rohdaten', per: 'from', price: 'rawMsFrom' },
+      { id: 'custom-days', en: 'Custom work (per day)', de: 'Individuelle Arbeit (pro Tag)', per: 'from', price: 'dayRate' },
+    ],
+    questions: [
+      { name: 'omics_type', type: 'select', en: 'Data type', de: 'Art der Daten', options: [
+        opt('proteomics', 'Proteomics', 'Proteomics'), opt('transcriptomics', 'Transcriptomics', 'Transkriptomics'),
+        opt('other omics', 'Other omics', 'Andere Omics'), opt('not sure', 'Not sure', 'Unsicher')] },
+      { name: 'input_format', type: 'text', en: 'What you have (e.g. MaxQuant or DIA-NN table, raw files)', de: 'Was Sie haben (z. B. MaxQuant- oder DIA-NN-Tabelle, Rohdaten)' },
+      { name: 'samples', type: 'number', en: 'Number of samples', de: 'Anzahl der Proben' },
+      { name: 'sensitive_data', type: 'radio', en: 'Does it include patient or other sensitive data?', de: 'Enthalten die Daten Patienten- oder andere sensible Daten?', options: [
+        opt('yes', 'Yes', 'Ja'), opt('no', 'No', 'Nein'), opt('not sure', 'Not sure', 'Unsicher')] },
+      { name: 'nda', type: 'radio', en: 'Do you need an NDA first?', de: 'Benötigen Sie vorab eine Vertraulichkeitsvereinbarung (NDA)?', options: [
+        opt('yes', 'Yes', 'Ja'), opt('no', 'No', 'Nein')] },
     ],
   },
 ];

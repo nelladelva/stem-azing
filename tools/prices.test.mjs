@@ -23,7 +23,7 @@ export function checkServices(file, vatNote, names = {}) {
   assert.ok(ed.some(x => x[0] === '220' && x[1] === '240'), 'scientific edit 220/240');
   assert.ok(ed.some(x => x[0] === '800' && x[1] === '880'), 'grants 800/880');
   assert.ok(text(h).includes(vatNote), 'VAT note');
-  assert.equal((h.match(/class="[^"]*\bpay-btn\b/g) || []).length, 6, 'six request buttons');
+  assert.equal((h.match(/class="[^"]*\bpay-btn\b/g) || []).length, 10, 'six request buttons + four biotech');
   const slugOf = { 'Guest lectures & workshops': 'lectures', 'Tutoring & mentorship': 'tutoring', 'Scientific writing & editing': 'writing',
     'Science communication': 'communication', 'Scientific consulting': 'consulting', 'Research & data analysis': 'data-analysis' };
   const pre = file.startsWith('de/') ? '/de' : '';

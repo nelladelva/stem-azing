@@ -15,10 +15,12 @@ test('request prices match the services page', () => {
   assert.deepEqual(PRICES.writingFrom, { eur: 800, usd: 880 });
   assert.deepEqual(PRICES.consultFrom, { eur: 750, usd: 820 });
   assert.deepEqual(PRICES.dataFrom, { eur: 900, usd: 985 });
+  // biotech packages (Nella, 20 Dec 2026); USD about +10% like the rest
+  assert.deepEqual([PRICES.omicsFrom.eur, PRICES.biomarkerFrom.eur, PRICES.evidenceFrom.eur, PRICES.retainerFrom.eur, PRICES.rawMsFrom.eur, PRICES.dayRate.eur], [2500, 5000, 1500, 2000, 800, 700]);
 });
 
 test('six services, every sub-service bilingual and priced consistently', () => {
-  assert.deepEqual(SERVICES.map(s => s.slug), ['lectures', 'tutoring', 'writing', 'communication', 'consulting', 'data-analysis']);
+  assert.deepEqual(SERVICES.map(s => s.slug), ['lectures', 'tutoring', 'writing', 'communication', 'consulting', 'data-analysis', 'biotech']);
   const needsPrice = ['session', 'piece', '1000words', 'flat', 'from'];
   for (const s of SERVICES) for (const sub of s.subs) {
     assert.ok(sub.en && sub.de, `${s.slug}/${sub.id} labels`);
@@ -32,6 +34,7 @@ test('six services, every sub-service bilingual and priced consistently', () => 
   assert.equal(subs('communication').length, 9);
   assert.equal(subs('consulting').length, 7);
   assert.equal(subs('data-analysis').length, 9);
+  assert.equal(subs('biotech').length, 6);
   assert.ok(!subs('consulting').some(x => /fixed project/i.test(x)));
   assert.equal(SERVICES.find(s => s.slug === 'lectures').subs.find(x => /multi-session/i.test(x.en)).per, 'quote');
 });

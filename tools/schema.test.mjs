@@ -35,7 +35,7 @@ test('the business: Berlin address, worldwide, English, linked to Nella', () => 
 test('services are listed for search engines, but without prices', () => {
   for (const [f, lang] of [['services.html', 'en'], ['de/services.html', 'de']]) {
     const offers = node(f, 'ProfessionalService').hasOfferCatalog.itemListElement;
-    assert.equal(offers.length, 6, f);
+    assert.equal(offers.length, 7, f);
     SERVICES.forEach((s, i) => {
       assert.equal(offers[i].itemOffered.name, s.name[lang]);
       assert.equal(offers[i].url, `https://stem-azing.com/${lang === 'de' ? 'de/' : ''}request/${s.slug}.html`);

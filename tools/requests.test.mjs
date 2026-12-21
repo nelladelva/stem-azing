@@ -8,7 +8,7 @@ const SLUGS = SERVICES.map(s => s.slug);
 const files = lang => SLUGS.map(s => (lang === 'de' ? 'de/' : '') + `request/${s}.html`);
 
 test('generated pages are committed and up to date', () => {
-  assert.equal(PAGES.length, 12);
+  assert.equal(PAGES.length, 14);
   for (const p of PAGES) assert.equal(read(p.file), p.html, `${p.file}: run npm run build:requests`);
 });
 

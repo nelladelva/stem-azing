@@ -27,7 +27,7 @@ test('every main page has a German partner', () => {
 
 test('German services: same prices, German VAT note, German invoice', () => {
   const h = checkServices('de/services.html', 'Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.', DE_NAMES);
-  assert.equal((h.match(/class="[^"]*pay-btn[^"]*" href="\/de\/request\//g) || []).length, 6);
+  assert.equal((h.match(/class="[^"]*pay-btn[^"]*" href="\/de\/request\//g) || []).length, 10);
 });
 
 test('German pages use formal address', () => {
