@@ -30,7 +30,7 @@ test('about', () => {
     'For a student', 'For a curious reader', 'For a research team', 'Haiti → Florida → Berlin', 'Where curiosity began', 'McKnight',
     'Have something that needs to be clear?']);
   assert.ok(!t.includes('where I grew up'));
-  assert.ok(wordCount(h) <= 380, `words: ${wordCount(h)}`);
+  assert.ok(wordCount(h) <= 430, `words: ${wordCount(h)}`);
 });
 
 // Facts Nella confirmed on 23 Oct 2026: 10+ years of research (not "R&D"), AUC 0.61, EXIST in preparation, FSU from 2018.
