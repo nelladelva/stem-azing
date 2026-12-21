@@ -23,7 +23,7 @@ for (const [f, prices, booking] of [
   });
 }
 
-for (const [f, href] of [['about.html', '/proteomics-data-analysis.html'], ['de/about.html', '/de/services.html#biotech']]) {
+for (const [f, href] of [['about.html', '/proteomics-data-analysis.html'], ['de/about.html', '/proteomics-data-analysis.html']]) {
   test(`${f}: for biotech teams`, () => {
     const s = section(f);
     assert.ok(s.includes(`href="${href}"`));
@@ -31,7 +31,7 @@ for (const [f, href] of [['about.html', '/proteomics-data-analysis.html'], ['de/
   });
 }
 
-for (const [f, href, prices] of [['index.html', '/services.html#biotech', ['from €2,500', 'from €5,000']], ['de/index.html', '/de/services.html#biotech', ['ab 2.500 €', 'ab 5.000 €']]]) {
+for (const [f, href, prices] of [['index.html', '/proteomics-data-analysis.html', ['from €2,500', 'from €5,000']], ['de/index.html', '/proteomics-data-analysis.html', ['ab 2.500 €', 'ab 5.000 €']]]) {
   test(`${f}: biotech card on the home page`, () => {
     const h = read(f);
     assert.ok(h.includes(`href="${href}"`));
@@ -51,7 +51,7 @@ test('llms.txt: summary for AI tools, live links, no prices', async () => {
 });
 
 test('blog posts point readers to the matching service', () => {
-  const want = { 'organoids-vs-animal-models': '#biotech', 'bdnf-therapeutic-target-depression': '#research', 'true-cost-of-a-phd': '#educators', 'research-without-borders': '#writing' };
+  const want = { 'organoids-vs-animal-models': 'PROTEO', 'bdnf-therapeutic-target-depression': '#research', 'true-cost-of-a-phd': '#educators', 'research-without-borders': '#writing' };
   for (const [slug, hash] of Object.entries(want))
-    assert.ok(read(`posts/${slug}.html`).includes(`<a class="btn btn--primary" href="/services.html${hash}">`), slug);
+    assert.ok(read(`posts/${slug}.html`).includes(`<a class="btn btn--primary" href="${hash === 'PROTEO' ? '/proteomics-data-analysis.html' : '/services.html' + hash}">`), slug);
 });
