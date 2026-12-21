@@ -1,0 +1,34 @@
+# STEM-azing
+
+> STEM-azing is the science services business of Dr. Nella C. Delva, PhD, a neuroscientist, science writer and omics data analyst based in Berlin, Germany. She works online worldwide, in English, with educators, authors, research teams and biotech companies.
+
+Dr. Nella C. Delva holds a PhD in biomedical sciences (neuroscience) from Florida State University, was a Fulbright Fellow at the Max Delbrück Center in Berlin and a McKnight Fellow, and has 10+ years of research in oncology (Moffitt Cancer Center), neuroscience and molecular biology. Prices are listed on the services page; every project starts with a free 20-minute call.
+
+## Services for biotech teams
+
+- [Proteomics and omics data analysis](https://stem-azing.com/services.html#biotech): QC, normalisation, differential expression with FDR, pathway enrichment, figures and a written report with methods text, starting from a processed protein or gene table (MaxQuant, DIA-NN, Spectronaut, count matrix). Raw mass-spectrometry processing (DIA-NN, FragPipe) as an add-on.
+- [Biomarker discovery](https://stem-azing.com/services.html#biotech): candidate panel selection, cross-validated classifiers (ROC/AUC) and checks of top candidates in public datasets (PRIDE, GEO).
+- [Public-data evidence check](https://stem-azing.com/services.html#biotech): how a target or biomarker behaves across existing public datasets, for a pitch deck, grant or due diligence.
+- [Part-time data scientist (retainer)](https://stem-azing.com/services.html#biotech): set days each month for analysis, figures and study design.
+- NDA and GDPR data processing agreement on request; purchase orders accepted. [Request a quote](https://stem-azing.com/request/biotech.html).
+
+## Services for researchers and writers
+
+- [Scientific writing and editing](https://stem-azing.com/request/writing.html): manuscript language and scientific editing, thesis editing, grant writing and ghostwriting.
+- [Research and data analysis](https://stem-azing.com/request/data-analysis.html): study design, statistics (R, GraphPad) and machine learning (Python, scikit-learn) on biological data.
+- [Scientific consulting](https://stem-azing.com/request/consulting.html): data interpretation, study review, R&D strategy and scientific due diligence.
+- [Science communication](https://stem-azing.com/request/communication.html): blog articles, press releases, explainers and scripts.
+
+## Services for educators and students
+
+- [Guest lectures and workshops](https://stem-azing.com/request/lectures.html): neuroscience and biology for schools, universities and the public.
+- [Tutoring and mentorship](https://stem-azing.com/request/tutoring.html): biology and science tutoring, research mentoring, PhD, career and scholarship (Fulbright) guidance.
+
+## More
+
+- [Services and prices](https://stem-azing.com/services.html)
+- [About Dr. Nella C. Delva](https://stem-azing.com/about.html) and [full biography](https://stem-azing.com/biography.html)
+- [Writing samples and publications](https://stem-azing.com/writing.html)
+- [Book a free 20-minute call](https://stem-azing.com/booking.html)
+- German version: [stem-azing.com/de/](https://stem-azing.com/de/)
+- Contact: stemazing.advancement@gmail.com

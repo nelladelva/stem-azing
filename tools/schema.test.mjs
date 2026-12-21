@@ -23,7 +23,7 @@ test('the business: Berlin address, worldwide, English, linked to Nella', () => 
     assert.equal(biz.name, 'STEM-azing');
     assert.deepEqual(biz.address, { '@type': 'PostalAddress', streetAddress: 'Holzmarktstraße 73', postalCode: '10179', addressLocality: 'Berlin', addressCountry: 'DE' });
     assert.equal(biz.areaServed, 'Worldwide');
-    assert.equal(biz.availableLanguage, 'English');
+    assert.equal(biz.contactPoint.availableLanguage, 'English');
     assert.equal(biz.email, 'stemazing.advancement@gmail.com');
     assert.equal(biz.founder['@id'], me['@id']);
     assert.equal(me.name, 'Nella C. Delva');

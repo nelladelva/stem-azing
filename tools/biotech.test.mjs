@@ -38,3 +38,14 @@ for (const [f, href, prices] of [['index.html', '/services.html#biotech', ['from
     for (const p of prices) assert.ok(text(h).includes(p), p);
   });
 }
+
+test('llms.txt: summary for AI tools, live links, no prices', async () => {
+  const { existsSync } = await import('node:fs');
+  const t = read('llms.txt');
+  assert.ok(t.startsWith('# STEM-azing\n\n> '));
+  for (const m of t.matchAll(/\(https:\/\/stem-azing\.com\/([^)#]*)/g)) {
+    const f = m[1] === '' ? 'index.html' : m[1].endsWith('/') ? m[1] + 'index.html' : m[1];
+    assert.ok(existsSync(new URL('../' + f, import.meta.url)), `llms.txt links to missing ${f}`);
+  }
+  assert.ok(!/[€$]\s?\d|\d\s?€/.test(t), 'no prices');
+});

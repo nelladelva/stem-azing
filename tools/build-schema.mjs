@@ -11,15 +11,17 @@ const SITE = 'https://stem-azing.com/';
 export const SCHEMA_PAGES = ['index.html', 'services.html', 'de/index.html', 'de/services.html'];
 
 const DESCRIPTION = {
-  en: 'Scientific editing and proofreading, grant writing, STEM tutoring, guest lectures, science communication, research consulting and data analysis by a PhD neuroscientist. Online worldwide, based in Berlin.',
-  de: 'Englisches Lektorat und Korrektorat, Förderanträge, MINT-Nachhilfe, Gastvorträge, Wissenschaftskommunikation, Forschungsberatung und Datenanalyse von einer promovierten Neurowissenschaftlerin. Online weltweit, Sitz in Berlin.',
+  en: 'Scientific editing and proofreading, grant writing, STEM tutoring, guest lectures, science communication, research consulting, data analysis, and proteomics / omics data analysis and biomarker discovery for biotech teams, by a PhD neuroscientist. Online worldwide, based in Berlin.',
+  de: 'Englisches Lektorat und Korrektorat, Förderanträge, MINT-Nachhilfe, Gastvorträge, Wissenschaftskommunikation, Forschungsberatung, Datenanalyse sowie Proteomics-/Omics-Datenanalyse und Biomarker-Entdeckung für Biotech-Teams, von einer promovierten Neurowissenschaftlerin. Online weltweit, Sitz in Berlin.',
 };
 
 // The portrait is referenced only from the home pages (Nella's rule: photo on Home only).
 function person(withImage) {
   const me = {
     '@type': 'Person', '@id': SITE + '#nella', name: 'Nella C. Delva', honorificPrefix: 'Dr.',
-    jobTitle: 'Neuroscientist and science writer', url: SITE + 'about.html',
+    jobTitle: 'Neuroscientist, science writer and omics data analyst', url: SITE + 'about.html',
+    knowsAbout: ['Neuroscience', 'Molecular biology', 'Oncology research', 'Proteomics data analysis', 'Omics data analysis',
+      'Biomarker discovery', 'Biostatistics', 'Machine learning', 'Scientific editing', 'Grant writing', 'Science communication', 'STEM education'],
     sameAs: ['https://www.linkedin.com/in/nelladelva', 'https://x.com/NellaDelva', 'https://scholar.google.com/citations?user=in0k0HcAAAAJ'],
   };
   if (withImage) me.image = SITE + 'img/headshot.jpg';
@@ -33,7 +35,8 @@ function business(lang, withOffers) {
     description: DESCRIPTION[lang], email: 'stemazing.advancement@gmail.com',
     founder: { '@id': SITE + '#nella' },
     address: { '@type': 'PostalAddress', streetAddress: 'Holzmarktstraße 73', postalCode: '10179', addressLocality: 'Berlin', addressCountry: 'DE' },
-    areaServed: 'Worldwide', availableLanguage: 'English',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'stemazing.advancement@gmail.com', availableLanguage: 'English' },
+    areaServed: 'Worldwide', knowsAbout: ['Proteomics data analysis', 'Biomarker discovery', 'Scientific editing', 'Grant writing', 'STEM tutoring', 'Science communication'],
     sameAs: ['https://www.instagram.com/stem_azing/'],
   };
   if (withOffers) {
