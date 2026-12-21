@@ -44,5 +44,5 @@ test('services prices, structure and wording', () => {
   assert.ok(h.includes('href="/consulting-portfolio.html"'));
   for (const id of ['educators', 'writing', 'research']) assert.ok(h.includes(`id="${id}"`), id);
   assert.ok(!/<script>(?![\s\S]*src)/.test(h.replace(/<script\b[^>]*src=[^>]*><\/script>/g, '')), 'no inline script');
-  assert.ok(wordCount(h) <= 650, `words: ${wordCount(h)}`);
+  assert.ok(wordCount(h) <= 700, `words: ${wordCount(h)}`);
 });

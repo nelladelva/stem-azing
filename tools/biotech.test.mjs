@@ -23,7 +23,7 @@ for (const [f, prices, booking] of [
   });
 }
 
-for (const [f, href] of [['about.html', '/services.html#biotech'], ['de/about.html', '/de/services.html#biotech']]) {
+for (const [f, href] of [['about.html', '/proteomics-data-analysis.html'], ['de/about.html', '/de/services.html#biotech']]) {
   test(`${f}: for biotech teams`, () => {
     const s = section(f);
     assert.ok(s.includes(`href="${href}"`));

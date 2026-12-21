@@ -56,12 +56,16 @@ function menuLang(pathname) {
 function navLinks(lang) { return NAV[lang] || NAV.en; }
 function ctaLabel(lang) { return (STRINGS[lang] || STRINGS.en).cta; }
 
+// Pages written in English only (no German twin), so the language switch is hidden there.
+var ENGLISH_ONLY = ["/proteomics-data-analysis.html", "/fulbright-phd-application-mentoring.html"];
+
 // Same page in the other language, or null (posts are English only,
 // and nothing links to German while DE_LIVE is false).
 function alternateUrl(pathname, toLang) {
   if (!DE_LIVE) return null;
   var p = pathname || "/";
   if (/^\/posts\//.test(p)) return null;
+  if (ENGLISH_ONLY.indexOf(p) !== -1) return null;
   var from = langOf(p);
   if (from === toLang) return p;
   if (toLang === "de") {

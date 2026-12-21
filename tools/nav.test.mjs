@@ -50,3 +50,9 @@ test('German pages get the German menu now German is live', () => {
   _setDeLive(false);
   try { assert.equal(nav.menuLang('/de/impressum.html'), 'en'); } finally { _setDeLive(true); }
 });
+
+test('English-only landing pages hide the language switch', () => {
+  assert.equal(alternateUrl('/proteomics-data-analysis.html', 'de'), null);
+  assert.equal(alternateUrl('/fulbright-phd-application-mentoring.html', 'de'), null);
+  assert.equal(alternateUrl('/manuscript-editing.html', 'de'), '/de/manuscript-editing.html');
+});
